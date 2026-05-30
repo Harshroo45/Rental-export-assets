@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vision Infra Equipment Solutions Limited — Heavy Machinery Rental & Export</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+/* ─────────────────────────────────────────────
+   CSS CUSTOM PROPERTIES
+───────────────────────────────────────────── */
+:root {
+  --charcoal:    #141B26;
+  --charcoal-lt: #1B2435;
+  --blue:        #1A6FD4;
+  --blue-lt:     #3D8EEF;
+  --blue-dk:     #1258B0;
+  --blue-glow:   rgba(26,111,212,.22);
+  --blue-subtle: rgba(26,111,212,.10);
+  --blue-border: rgba(26,111,212,.25);
+  --silver:      #8A96A3;
+  --silver-lt:   #C5CDD6;
+  --white:       #FFFFFF;
+  --off-white:   #F4F6F8;
+  --card-bg:     #1A2336;
+  --border:      rgba(26,111,212,.18);
+  --glass:       rgba(20,27,38,.75);
+
+  --nav-h: 72px;
+  --nav-h-sm: 56px;
+
+  --ff-head: 'Syncopate', sans-serif;
+  --ff-body: 'Plus Jakarta Sans', sans-serif;
+
+  --ease-out: cubic-bezier(.22,.68,0,1.2);
+  --ease-smooth: cubic-bezier(.4,0,.2,1);
+}
+
+/* ─────────────────────────────────────────────
+   RESET & BASE
+───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--ff-body);
+  background: var(--charcoal);
+  color: var(--silver-lt);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: var(--ff-body); }
+ul { list-style: none; }
+
+/* ─────────────────────────────────────────────
+   UTILITY
+───────────────────────────────────────────── */
+.container {
+  width: min(1280px, 100% - 3rem);
+  margin-inline: auto;
+}
+
+.section-tag {
+  display: inline-block;
+  font-family: var(--ff-body);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--blue-lt);
+  background: var(--blue-subtle);
+  border: 1px solid var(--blue-border);
+  padding: .35rem 1rem;
+  border-radius: 2px;
+  margin-bottom: 1.2rem;
+}
+
+.section-title {
+  font-family: var(--ff-head);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  color: var(--white);
+  line-height: 1.15;
+  letter-spacing: .02em;
+}
+
+.blue { color: var(--blue-lt); }
+
+/* ─────────────────────────────────────────────
+   NAV
+───────────────────────────────────────────── */
+#nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  transition: height .3s var(--ease-smooth),
+              background .3s var(--ease-smooth),
+              box-shadow .3s var(--ease-smooth);
+}
+
+#nav.scrolled {
+  height: var(--nav-h-sm);
+  background: rgba(14,20,32,.88);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 1px 0 rgba(26,111,212,.18),
+              0 8px 32px rgba(0,0,0,.5);
+}
+
+.nav-inner {
+  width: min(1280px, 100% - 3rem);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.logo-mark {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-lt) 100%);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 18px var(--blue-glow);
+}
+
+.logo-mark svg { width: 20px; height: 20px; }
+
+.logo-text {
+  font-family: var(--ff-head);
+  font-weight: 700;
+  font-size: .78rem;
+  letter-spacing: .05em;
+  color: var(--white);
+  line-height: 1.25;
+}
+
+.logo-text span {
+  display: block;
+  font-size: .52rem;
+  color: var(--silver);
+  letter-spacing: .12em;
+  font-weight: 400;
+  font-family: var(--ff-body);
+}
+
+nav ul {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+nav ul li a {
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--silver-lt);
+  transition: color .2s;
+  position: relative;
+}
+
+nav ul li a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0; right: 0;
+  height: 1px;
+  background: var(--blue-lt);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .3s var(--ease-smooth);
+}
+
+nav ul li a:hover { color: var(--blue-lt); }
+nav ul li a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+.nav-cta {
+  background: var(--blue) !important;
+  color: var(--white) !important;
+  padding: .6rem 1.4rem;
+  font-weight: 700 !important;
+  border-radius: 2px;
+  letter-spacing: .06em !important;
+  transition: background .2s, transform .2s, box-shadow .2s !important;
+}
+
+.nav-cta:hover {
+  background: var(--blue-lt) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px var(--blue-glow) !important;
+}
+.nav-cta::after { display: none !important; }
+
+/* ─────────────────────────────────────────────
+   HERO
+───────────────────────────────────────────── */
+#hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-video-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-video-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-video-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1800&q=80') center/cover no-repeat;
+  z-index: -1;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(105deg, rgba(14,20,38,.97) 30%, rgba(14,20,38,.55) 70%, transparent 100%),
+    linear-gradient(to top, rgba(14,20,38,.9) 0%, transparent 45%),
+    linear-gradient(180deg, rgba(26,111,212,.06) 0%, transparent 60%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: min(1280px, 100% - 3rem);
+  margin-inline: auto;
+  padding-top: var(--nav-h);
+  padding-bottom: 5rem;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin-bottom: 1.8rem;
+  animation: fadeUp .8s var(--ease-out) .2s both;
+}
+
+.hero-eyebrow-line {
+  width: 40px;
+  height: 2px;
+  background: var(--blue-lt);
+}
+
+.hero-eyebrow-text {
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--blue-lt);
+}
+
+.hero-headline {
+  font-family: var(--ff-head);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 6vw, 5.2rem);
+  line-height: 1.08;
+  letter-spacing: .02em;
+  color: var(--white);
+  max-width: 14ch;
+  margin-bottom: 1.5rem;
+  animation: fadeUp .8s var(--ease-out) .35s both;
+}
+
+.hero-headline .line-blue { color: var(--blue-lt); }
+
+.hero-sub {
+  font-size: clamp(.95rem, 1.5vw, 1.15rem);
+  font-weight: 400;
+  color: var(--silver-lt);
+  max-width: 52ch;
+  margin-bottom: 2.8rem;
+  line-height: 1.75;
+  animation: fadeUp .8s var(--ease-out) .5s both;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  animation: fadeUp .8s var(--ease-out) .65s both;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  background: var(--blue);
+  color: var(--white);
+  font-weight: 700;
+  font-size: .85rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 2px;
+  transition: background .2s, transform .2s, box-shadow .2s;
+}
+
+.btn-primary:hover {
+  background: var(--blue-lt);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px var(--blue-glow);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  background: transparent;
+  color: var(--white);
+  font-weight: 600;
+  font-size: .85rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 1rem 2rem;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 2px;
+  transition: border-color .2s, color .2s, transform .2s, box-shadow .2s;
+}
+
+.btn-outline:hover {
+  border-color: var(--blue-lt);
+  color: var(--blue-lt);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--blue-glow);
+}
+
+/* Hero stats */
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,.1);
+  animation: fadeUp .8s var(--ease-out) .8s both;
+}
+
+.hero-stat-num {
+  font-family: var(--ff-head);
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 700;
+  color: var(--blue-lt);
+}
+
+.hero-stat-label {
+  font-size: .75rem;
+  font-weight: 500;
+  color: var(--silver);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  margin-top: .15rem;
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  animation: fadeUp .8s var(--ease-out) 1s both;
+}
+
+.mouse {
+  width: 26px;
+  height: 42px;
+  border: 2px solid rgba(255,255,255,.35);
+  border-radius: 13px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.mouse-wheel {
+  width: 3px;
+  height: 8px;
+  background: var(--blue-lt);
+  border-radius: 2px;
+  margin-top: 6px;
+  animation: scrollWheel 1.8s var(--ease-smooth) infinite;
+}
+
+@keyframes scrollWheel {
+  0%   { transform: translateY(0); opacity: 1; }
+  80%  { transform: translateY(14px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+.scroll-text {
+  font-size: .62rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.35);
+}
+
+/* ─────────────────────────────────────────────
+   TRUST BAR
+───────────────────────────────────────────── */
+#trust {
+  background: var(--charcoal-lt);
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.trust-track {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  animation: marquee 28s linear infinite;
+  white-space: nowrap;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  flex-shrink: 0;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.trust-item svg { width: 18px; height: 18px; color: var(--blue-lt); flex-shrink: 0; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ─────────────────────────────────────────────
+   FLEET SECTION
+───────────────────────────────────────────── */
+#fleet {
+  padding: 7rem 0 8rem;
+  background: var(--charcoal);
+}
+
+.fleet-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 3.5rem;
+}
+
+.fleet-header-left { max-width: 52ch; }
+
+.fleet-header-right p {
+  font-size: .9rem;
+  color: var(--silver);
+  max-width: 36ch;
+  line-height: 1.7;
+}
+
+/* Filter Tabs */
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-bottom: 3rem;
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.12);
+  color: var(--silver);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: .6rem 1.4rem;
+  border-radius: 2px;
+  transition: all .2s var(--ease-smooth);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--white);
+  box-shadow: 0 4px 14px var(--blue-glow);
+}
+
+/* Machinery Grid */
+.machinery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* Card */
+.machine-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .35s var(--ease-out),
+              box-shadow .35s var(--ease-out),
+              border-color .35s;
+  animation: fadeUp .6s var(--ease-out) both;
+}
+
+.machine-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(26,111,212,.35), 0 0 30px rgba(26,111,212,.1);
+  border-color: rgba(26,111,212,.35);
+}
+
+.card-img-wrap {
+  position: relative;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  background: var(--charcoal);
+}
+
+.card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s var(--ease-smooth);
+  filter: brightness(.85) saturate(.8);
+}
+
+.machine-card:hover .card-img-wrap img {
+  transform: scale(1.05);
+  filter: brightness(.95) saturate(1);
+}
+
+.card-category-badge {
+  position: absolute;
+  top: .75rem;
+  left: .75rem;
+  background: rgba(14,20,38,.85);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--blue-border);
+  border-radius: 2px;
+  font-size: .6rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--blue-lt);
+  padding: .3rem .8rem;
+}
+
+.card-body {
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-title {
+  font-family: var(--ff-head);
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--white);
+  margin-bottom: .65rem;
+  line-height: 1.3;
+}
+
+.card-desc {
+  font-size: .82rem;
+  color: var(--silver);
+  line-height: 1.65;
+  margin-bottom: 1.2rem;
+  flex: 1;
+}
+
+/* Specs 2×2 Grid */
+.card-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .5rem;
+  margin-bottom: 1.4rem;
+}
+
+.spec-item {
+  background: rgba(26,111,212,.07);
+  border: 1px solid rgba(26,111,212,.14);
+  border-radius: 3px;
+  padding: .6rem .8rem;
+}
+
+.spec-label {
+  font-size: .58rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--silver);
+  display: block;
+  margin-bottom: .2rem;
+}
+
+.spec-value {
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.btn-quote {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--blue);
+  color: var(--blue-lt);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: .85rem;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  transition: background .2s, color .2s, transform .2s, box-shadow .2s;
+  margin-top: auto;
+}
+
+.btn-quote:hover {
+  background: var(--blue);
+  color: var(--white);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px var(--blue-glow);
+}
+
+/* ─────────────────────────────────────────────
+   GLOBAL FOOTPRINT (COUNTERS)
+───────────────────────────────────────────── */
+#footprint {
+  position: relative;
+  background: var(--charcoal-lt);
+  overflow: hidden;
+}
+
+.footprint-skew-top {
+  height: 80px;
+  background: var(--charcoal);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  margin-bottom: -1px;
+}
+
+.footprint-inner { padding: 5rem 0 7rem; }
+
+.footprint-skew-bottom {
+  height: 80px;
+  background: var(--charcoal);
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+  margin-top: -1px;
+}
+
+#footprint::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      60deg,
+      transparent,
+      transparent 40px,
+      rgba(26,111,212,.03) 40px,
+      rgba(26,111,212,.03) 41px
+    );
+  pointer-events: none;
+}
+
+/* blue radial glow */
+#footprint::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 700px;
+  height: 400px;
+  background: radial-gradient(ellipse, rgba(26,111,212,.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.footprint-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.counter-card {
+  padding: 2rem 1rem;
+  position: relative;
+}
+
+.counter-card::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 20%; bottom: 20%;
+  width: 1px;
+  background: rgba(255,255,255,.08);
+}
+
+.counter-card:last-child::after { display: none; }
+
+.counter-icon {
+  width: 52px;
+  height: 52px;
+  background: var(--blue-subtle);
+  border: 1px solid var(--blue-border);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.2rem;
+  box-shadow: 0 0 16px var(--blue-glow);
+}
+
+.counter-icon svg { width: 24px; height: 24px; color: var(--blue-lt); }
+
+.counter-num {
+  font-family: var(--ff-head);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: .4rem;
+}
+
+.counter-suffix { color: var(--blue-lt); }
+
+.counter-label {
+  font-size: .78rem;
+  font-weight: 500;
+  color: var(--silver);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* ─────────────────────────────────────────────
+   ABOUT
+───────────────────────────────────────────── */
+#about {
+  padding: 7rem 0;
+  background: var(--charcoal);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+
+.about-img-wrap { position: relative; }
+
+.about-img-main {
+  border-radius: 4px;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+}
+
+.about-img-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(.82) saturate(.75);
+}
+
+.about-img-accent {
+  position: absolute;
+  bottom: -2rem;
+  right: -2rem;
+  width: 45%;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 4px solid var(--charcoal);
+}
+
+.about-img-accent img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(.82) saturate(.75);
+}
+
+.about-blue-bar {
+  position: absolute;
+  top: 2rem;
+  left: -1.5rem;
+  width: 4px;
+  height: 80px;
+  background: linear-gradient(to bottom, var(--blue-lt), var(--blue));
+  border-radius: 2px;
+  box-shadow: 0 0 14px var(--blue-glow);
+}
+
+.about-text { max-width: 52ch; }
+
+.about-features {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.feature-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.feature-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--blue-lt);
+  border-radius: 50%;
+  margin-top: .5rem;
+  flex-shrink: 0;
+  box-shadow: 0 0 8px var(--blue-glow);
+}
+
+.feature-row strong {
+  display: block;
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: .1rem;
+}
+
+.feature-row p {
+  font-size: .82rem;
+  color: var(--silver);
+  line-height: 1.6;
+}
+
+/* ─────────────────────────────────────────────
+   CONTACT SECTION
+───────────────────────────────────────────── */
+#contact {
+  padding: 7rem 0;
+  background: var(--charcoal-lt);
+  position: relative;
+  overflow: hidden;
+}
+
+#contact::before {
+  content: '';
+  position: absolute;
+  top: -120px; left: -120px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(26,111,212,.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.contact-info h2 { margin-bottom: 1rem; }
+
+.contact-info p {
+  font-size: .9rem;
+  color: var(--silver);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.contact-item-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--blue-subtle);
+  border: 1px solid var(--blue-border);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px var(--blue-glow);
+}
+
+.contact-item-icon svg { width: 18px; height: 18px; color: var(--blue-lt); }
+
+.contact-item-label {
+  font-size: .7rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--silver);
+  margin-bottom: .2rem;
+}
+
+.contact-item-value {
+  font-size: .88rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.contact-form-wrap {
+  background: var(--charcoal);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 4px;
+  padding: 2.5rem;
+}
+
+.form-title {
+  font-family: var(--ff-head);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 2rem;
+  letter-spacing: .04em;
+}
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { margin-bottom: 1.2rem; }
+
+.form-label {
+  display: block;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--silver);
+  margin-bottom: .5rem;
+}
+
+.form-input,
+.form-select {
+  width: 100%;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 3px;
+  color: var(--white);
+  font-family: var(--ff-body);
+  font-size: .88rem;
+  padding: .8rem 1rem;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+  appearance: none;
+}
+
+.form-input:focus,
+.form-select:focus {
+  border-color: var(--blue-lt);
+  box-shadow: 0 0 0 3px rgba(26,111,212,.18);
+}
+
+.form-input::placeholder { color: rgba(255,255,255,.22); }
+.form-select option { background: var(--charcoal); }
+
+.btn-submit {
+  width: 100%;
+  background: var(--blue);
+  color: var(--white);
+  border: none;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 1.1rem;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  margin-top: .5rem;
+  transition: background .2s, transform .2s, box-shadow .2s;
+}
+
+.btn-submit:hover {
+  background: var(--blue-lt);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px var(--blue-glow);
+}
+
+/* ─────────────────────────────────────────────
+   MODAL
+───────────────────────────────────────────── */
+#modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(8,12,20,.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s var(--ease-smooth);
+}
+
+#modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal {
+  background: var(--charcoal);
+  border: 1px solid rgba(26,111,212,.2);
+  border-radius: 6px;
+  width: 100%;
+  max-width: 960px;
+  max-height: 90svh;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  transform: translateY(24px) scale(.97);
+  transition: transform .35s var(--ease-out);
+  box-shadow: 0 40px 100px rgba(0,0,0,.7), 0 0 60px rgba(26,111,212,.1);
+}
+
+#modal-overlay.open .modal { transform: translateY(0) scale(1); }
+
+.modal::-webkit-scrollbar { width: 4px; }
+.modal::-webkit-scrollbar-track { background: transparent; }
+.modal::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 2px; }
+
+.modal-left {
+  background: var(--charcoal-lt);
+  border-right: 1px solid rgba(26,111,212,.15);
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  border-radius: 6px 0 0 6px;
+}
+
+.modal-logo { display: flex; align-items: center; gap: .7rem; }
+
+.modal-company-name {
+  font-family: var(--ff-head);
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: .04em;
+  line-height: 1.3;
+}
+
+.modal-company-tag {
+  font-size: .62rem;
+  color: var(--silver);
+  letter-spacing: .08em;
+  margin-top: .2rem;
+}
+
+.modal-divider { height: 1px; background: rgba(255,255,255,.07); }
+
+.modal-contact-block h4 {
+  font-family: var(--ff-body);
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--blue-lt);
+  margin-bottom: 1rem;
+}
+
+.modal-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: .7rem;
+  margin-bottom: .8rem;
+}
+
+.modal-contact-item svg { width: 15px; height: 15px; color: var(--blue-lt); flex-shrink: 0; margin-top: 2px; }
+
+.modal-contact-item-text .label {
+  font-size: .65rem;
+  color: var(--silver);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.modal-contact-item-text .value {
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-top: .1rem;
+}
+
+.modal-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: auto;
+}
+
+.badge {
+  background: rgba(26,111,212,.1);
+  border: 1px solid rgba(26,111,212,.2);
+  border-radius: 2px;
+  padding: .4rem .7rem;
+  font-size: .62rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--silver-lt);
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.badge svg { width: 12px; height: 12px; color: var(--blue-lt); }
+
+.modal-right {
+  padding: 2.5rem 2rem;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  width: 32px; height: 32px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .2s;
+}
+
+.modal-close svg { width: 16px; height: 16px; color: var(--silver-lt); }
+.modal-close:hover { background: rgba(255,255,255,.12); }
+
+.modal-inquiry-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: var(--blue-subtle);
+  border: 1px solid var(--blue-border);
+  border-radius: 2px;
+  padding: .4rem 1rem;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--blue-lt);
+  margin-bottom: 1.5rem;
+}
+
+.modal-form-title {
+  font-family: var(--ff-head);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: .03em;
+  margin-bottom: .5rem;
+}
+
+.modal-form-sub {
+  font-size: .82rem;
+  color: var(--silver);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.phone-input-wrap { display: flex; gap: .5rem; }
+.phone-code { width: 100px; flex-shrink: 0; }
+
+/* ─────────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────────── */
+#footer {
+  background: #0C1220;
+  padding: 4rem 0 2rem;
+  border-top: 1px solid rgba(26,111,212,.15);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.footer-brand p {
+  font-size: .85rem;
+  color: var(--silver);
+  line-height: 1.7;
+  margin: 1rem 0 1.5rem;
+  max-width: 34ch;
+}
+
+.footer-social { display: flex; gap: .8rem; }
+
+.social-btn {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color .2s, background .2s;
+}
+
+.social-btn:hover { border-color: var(--blue); background: var(--blue-subtle); }
+.social-btn svg { width: 16px; height: 16px; color: var(--silver); }
+.social-btn:hover svg { color: var(--blue-lt); }
+
+.footer-col h4 {
+  font-family: var(--ff-body);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 1.2rem;
+}
+
+.footer-col ul { display: flex; flex-direction: column; gap: .6rem; }
+
+.footer-col ul li a {
+  font-size: .82rem;
+  color: var(--silver);
+  transition: color .2s;
+}
+
+.footer-col ul li a:hover { color: var(--blue-lt); }
+
+.footer-bottom {
+  padding-top: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-copy { font-size: .75rem; color: var(--silver); }
+
+.footer-legal { display: flex; gap: 1.5rem; }
+
+.footer-legal a {
+  font-size: .75rem;
+  color: var(--silver);
+  transition: color .2s;
+}
+
+.footer-legal a:hover { color: var(--blue-lt); }
+
+/* ─────────────────────────────────────────────
+   ANIMATIONS
+───────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .6s var(--ease-smooth), transform .6s var(--ease-smooth);
+}
+
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .machinery-grid { grid-template-columns: repeat(2, 1fr); }
+  .footprint-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .about-img-wrap { max-width: 540px; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  nav ul { display: none; }
+}
+
+@media (max-width: 768px) {
+  .machinery-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+  .modal { grid-template-columns: 1fr; }
+  .modal-left { border-radius: 6px 6px 0 0; border-right: none; border-bottom: 1px solid rgba(26,111,212,.15); }
+  .form-row { grid-template-columns: 1fr; }
+  .footprint-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 480px) {
+  .footprint-grid { grid-template-columns: 1fr; }
+  .counter-card::after { display: none; }
+  .hero-actions { flex-direction: column; }
+  .btn-primary, .btn-outline { justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════════ -->
+<header id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 2L18 6.5V13.5L10 18L2 13.5V6.5L10 2Z" fill="white" fill-opacity=".15"/>
+          <path d="M6 10h8M10 6v8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        VISION INFRA
+        <span>Equipment Solutions Limited</span>
+      </div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#fleet">Fleet</a></li>
+        <li><a href="#footprint">Global Reach</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#contact" class="nav-cta">Request Quote</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════
+     HERO
+════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-video-wrap">
+    <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1800&q=80">
+      <source src="https://www.pexels.com/download/video/3192268/" type="video/mp4" />
+    </video>
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span class="hero-eyebrow-text">Vision Infra Equipment Solutions Limited</span>
+    </div>
+
+    <h1 class="hero-headline">
+      Powering <span class="line-blue">Infra</span> Across the Globe
+    </h1>
+
+    <p class="hero-sub">
+      Vision Infra Equipment Solutions Limited delivers world-class heavy machinery rental and international export for construction, mining, and infrastructure development projects. Certified, fully insured, and ready for deployment worldwide.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#fleet" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 5l7 7-7 7M5 12h15"/></svg>
+        Explore Our Fleet
+      </a>
+      <a href="#contact" class="btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Talk to an Expert
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">50<span style="color:var(--blue-lt)">+</span></div>
+        <div class="hero-stat-label">Countries Served</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">200<span style="color:var(--blue-lt)">+</span></div>
+        <div class="hero-stat-label">Machines in Fleet</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">15<span style="color:var(--blue-lt)">yr</span></div>
+        <div class="hero-stat-label">Industry Experience</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">24<span style="color:var(--blue-lt)">/7</span></div>
+        <div class="hero-stat-label">Global Support</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="mouse"><div class="mouse-wheel"></div></div>
+    <span class="scroll-text">Scroll</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     TRUST BAR
+════════════════════════════════════════════ -->
+<div id="trust">
+  <div class="trust-track" id="trustTrack"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     FLEET SECTION
+════════════════════════════════════════════ -->
+<section id="fleet">
+  <div class="container">
+    <div class="fleet-header">
+      <div class="fleet-header-left">
+        <span class="section-tag">Our Equipment Fleet</span>
+        <h2 class="section-title">Industrial-Grade <br /><span class="blue">Machinery</span> for Every Mission</h2>
+      </div>
+      <div class="fleet-header-right">
+        <p>Every Vision Infra machine undergoes rigorous pre-export inspection, full service certification, and international compliance clearance before deployment to your site.</p>
+      </div>
+    </div>
+
+    <div class="filter-tabs" role="tablist">
+      <button class="filter-btn active" data-filter="all" role="tab">All Equipment</button>
+      <button class="filter-btn" data-filter="earthmoving" role="tab">Earthmoving</button>
+      <button class="filter-btn" data-filter="lifting" role="tab">Lifting</button>
+      <button class="filter-btn" data-filter="paving" role="tab">Paving & Compaction</button>
+    </div>
+
+    <div class="machinery-grid" id="machineryGrid">
+
+      <!-- Card 1 -->
+      <article class="machine-card" data-category="earthmoving" data-machine="Crawler Excavator">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=75" alt="Crawler Excavator" loading="lazy" />
+          <span class="card-category-badge">Earthmoving</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Crawler Excavator</h3>
+          <p class="card-desc">High-performance hydraulic crawler excavator engineered for heavy-duty digging, trenching, and demolition. Fitted with intelligent load-management systems for maximum operational efficiency in harsh terrain.</p>
+          <div class="card-specs">
+            <div class="spec-item"><span class="spec-label">Operating Weight</span><span class="spec-value">32,000 kg</span></div>
+            <div class="spec-item"><span class="spec-label">Engine Power</span><span class="spec-value">178 kW</span></div>
+            <div class="spec-item"><span class="spec-label">Bucket Capacity</span><span class="spec-value">1.6 m³</span></div>
+            <div class="spec-item"><span class="spec-label">Max Dig Depth</span><span class="spec-value">7.2 m</span></div>
+          </div>
+          <button class="btn-quote" onclick="openModal('Crawler Excavator')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Request Export Quote
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="machine-card" data-category="earthmoving" data-machine="Heavy Wheel Loader">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1618090584176-7132b9911657?w=700&q=75" alt="Heavy Wheel Loader" loading="lazy" />
+          <span class="card-category-badge">Earthmoving</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Heavy Wheel Loader</h3>
+          <p class="card-desc">Robust large-frame wheel loader with advanced Z-bar linkage geometry delivering maximum breakout force. Ideal for bulk material handling, quarry operations, and large-scale loading tasks.</p>
+          <div class="card-specs">
+            <div class="spec-item"><span class="spec-label">Operating Weight</span><span class="spec-value">24,500 kg</span></div>
+            <div class="spec-item"><span class="spec-label">Flywheel Power</span><span class="spec-value">220 kW</span></div>
+            <div class="spec-item"><span class="spec-label">Bucket Capacity</span><span class="spec-value">4.5 m³</span></div>
+            <div class="spec-item"><span class="spec-label">Lift Height</span><span class="spec-value">4.1 m</span></div>
+          </div>
+          <button class="btn-quote" onclick="openModal('Heavy Wheel Loader')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Request Export Quote
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="machine-card" data-category="paving" data-machine="Asphalt Paver">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1580674285054-bed31e145f59?w=700&q=75" alt="Asphalt Paver" loading="lazy" />
+          <span class="card-category-badge">Paving</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Asphalt Paver</h3>
+          <p class="card-desc">High-output track-mounted asphalt paver with intelligent slope and level control. Designed for precision road construction and highway rehabilitation, delivering uniform surface quality across variable widths.</p>
+          <div class="card-specs">
+            <div class="spec-item"><span class="spec-label">Pave Width</span><span class="spec-value">2.5–9 m</span></div>
+            <div class="spec-item"><span class="spec-label">Paving Speed</span><span class="spec-value">25 m/min</span></div>
+            <div class="spec-item"><span class="spec-label">Hopper Capacity</span><span class="spec-value">14,000 kg</span></div>
+            <div class="spec-item"><span class="spec-label">Engine Power</span><span class="spec-value">130 kW</span></div>
+          </div>
+          <button class="btn-quote" onclick="openModal('Asphalt Paver')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Request Export Quote
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="machine-card" data-category="paving" data-machine="Vibratory Road Roller">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1593465678587-65c7e738bfd7?w=700&q=75" alt="Vibratory Road Roller" loading="lazy" />
+          <span class="card-category-badge">Compaction</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Vibratory Road Roller</h3>
+          <p class="card-desc">Single-drum vibratory compactor with intelligent compaction control and oscillation technology. Engineered to achieve optimal density in granular soils and cohesive materials with minimal passes.</p>
+          <div class="card-specs">
+            <div class="spec-item"><span class="spec-label">Operating Weight</span><span class="spec-value">11,500 kg</span></div>
+            <div class="spec-item"><span class="spec-label">Drum Width</span><span class="spec-value">2,130 mm</span></div>
+            <div class="spec-item"><span class="spec-label">Centrifugal Force</span><span class="spec-value">280 kN</span></div>
+            <div class="spec-item"><span class="spec-label">Travel Speed</span><span class="spec-value">12 km/h</span></div>
+          </div>
+          <button class="btn-quote" onclick="openModal('Vibratory Road Roller')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Request Export Quote
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="machine-card" data-category="lifting" data-machine="Hydraulic Mobile Crane">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=700&q=75" alt="Hydraulic Mobile Crane" loading="lazy" />
+          <span class="card-category-badge">Lifting</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Hydraulic Mobile Crane</h3>
+          <p class="card-desc">All-terrain hydraulic mobile crane with telescopic boom and advanced load moment indicator. Purpose-built for precision lifts on oil & gas installations, bridge construction, and industrial assembly projects.</p>
+          <div class="card-specs">
+            <div class="spec-item"><span class="spec-label">Max Lift Capacity</span><span class="spec-value">160 t</span></div>
+            <div class="spec-item"><span class="spec-label">Max Boom Length</span><span class="spec-value">62 m</span></div>
+            <div class="spec-item"><span class="spec-label">Drive Config</span><span class="spec-value">8×8×8</span></div>
+            <div class="spec-item"><span class="spec-label">Engine Power</span><span class="spec-value">390 kW</span></div>
+          </div>
+          <button class="btn-quote" onclick="openModal('Hydraulic Mobile Crane')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Request Export Quote
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 6 -->
+      <article class="machine-card" data-category="earthmoving" data-machine="Backhoe Loader (JCB)">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&q=75" alt="Backhoe Loader" loading="lazy" />
+          <span class="card-category-badge">Earthmoving</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Backhoe Loader (JCB)</h3>
+          <p class="card-desc">Versatile, production-proven backhoe loader delivering outstanding multi-functional performance. Combines front-end loading with precision rear excavation — the global benchmark for utility construction work.</p>
+          <div class="card-specs">
+            <div class="spec-item"><span class="spec-label">Engine Power</span><span class="spec-value">75 kW</span></div>
+            <div class="spec-item"><span class="spec-label">Max Dig Depth</span><span class="spec-value">5.97 m</span></div>
+            <div class="spec-item"><span class="spec-label">Loader Capacity</span><span class="spec-value">1.0 m³</span></div>
+            <div class="spec-item"><span class="spec-label">Operating Weight</span><span class="spec-value">8,640 kg</span></div>
+          </div>
+          <button class="btn-quote" onclick="openModal('Backhoe Loader (JCB)')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Request Export Quote
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 7 -->
+      <article class="machine-card" data-category="earthmoving" data-machine="Heavy Bulldozer">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1465447142348-e9952c393450?w=700&q=75" alt="Heavy Bulldozer" loading="lazy" />
+          <span class="card-category-badge">Earthmoving</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Heavy Bulldozer</h3>
+          <p class="card-desc">Large-frame crawler tractor equipped with semi-U blade and ripper attachment. Delivers exceptional ground engagement force for land clearing, mine site preparation, and heavy reclamation operations worldwide.</p>
+          <div class="card-specs">
+            <div class="spec-item"><span class="spec-label">Operating Weight</span><span class="spec-value">38,000 kg</span></div>
+            <div class="spec-item"><span class="spec-label">Engine Power</span><span class="spec-value">305 kW</span></div>
+            <div class="spec-item"><span class="spec-label">Blade Capacity</span><span class="spec-value">11.3 m³</span></div>
+            <div class="spec-item"><span class="spec-label">Drawbar Pull</span><span class="spec-value">365 kN</span></div>
+          </div>
+          <button class="btn-quote" onclick="openModal('Heavy Bulldozer')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Request Export Quote
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 8 -->
+      <article class="machine-card" data-category="lifting" data-machine="Telescopic Handler">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1584466977773-e625c37cdd50?w=700&q=75" alt="Telescopic Handler" loading="lazy" />
+          <span class="card-category-badge">Lifting</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Telescopic Handler</h3>
+          <p class="card-desc">High-reach telehandler with 360° rotating turret and all-wheel steering. Engineered for demanding material placement at height in construction, agriculture, and industrial maintenance environments.</p>
+          <div class="card-specs">
+            <div class="spec-item"><span class="spec-label">Max Lift Height</span><span class="spec-value">18 m</span></div>
+            <div class="spec-item"><span class="spec-label">Max Lift Capacity</span><span class="spec-value">4,500 kg</span></div>
+            <div class="spec-item"><span class="spec-label">Forward Reach</span><span class="spec-value">14.3 m</span></div>
+            <div class="spec-item"><span class="spec-label">Engine Power</span><span class="spec-value">100 kW</span></div>
+          </div>
+          <button class="btn-quote" onclick="openModal('Telescopic Handler')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Request Export Quote
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 9 -->
+      <article class="machine-card" data-category="lifting" data-machine="Industrial Forklift">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1606323518213-ba20fcdddb10?w=700&q=75" alt="Industrial Forklift" loading="lazy" />
+          <span class="card-category-badge">Lifting</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Industrial Forklift</h3>
+          <p class="card-desc">Heavy-duty diesel counterbalance forklift with side-shift and fork-positioner for precision load placement. Designed for port operations, warehouse logistics, and heavy industrial material handling at scale.</p>
+          <div class="card-specs">
+            <div class="spec-item"><span class="spec-label">Lift Capacity</span><span class="spec-value">10,000 kg</span></div>
+            <div class="spec-item"><span class="spec-label">Max Lift Height</span><span class="spec-value">6.5 m</span></div>
+            <div class="spec-item"><span class="spec-label">Engine Power</span><span class="spec-value">88 kW</span></div>
+            <div class="spec-item"><span class="spec-label">Mast Height</span><span class="spec-value">2,350 mm</span></div>
+          </div>
+          <button class="btn-quote" onclick="openModal('Industrial Forklift')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Request Export Quote
+          </button>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     GLOBAL FOOTPRINT
+════════════════════════════════════════════ -->
+<section id="footprint">
+  <div class="footprint-skew-top"></div>
+  <div class="footprint-inner">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:3.5rem;">
+        <span class="section-tag">Global Export Footprint</span>
+        <h2 class="section-title" style="max-width:22ch;margin:0 auto;">Our Reach, <span class="blue">Your Advantage</span></h2>
+      </div>
+      <div class="footprint-grid">
+        <div class="counter-card reveal">
+          <div class="counter-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+          </div>
+          <div class="counter-num" data-target="50">0<span class="counter-suffix">+</span></div>
+          <div class="counter-label">Countries Served</div>
+        </div>
+        <div class="counter-card reveal">
+          <div class="counter-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="counter-num" data-target="24">0<span class="counter-suffix">/7</span></div>
+          <div class="counter-label">Global Support</div>
+        </div>
+        <div class="counter-card reveal">
+          <div class="counter-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <div class="counter-num" data-target="100">0<span class="counter-suffix">%</span></div>
+          <div class="counter-label">Insured Shipping</div>
+        </div>
+        <div class="counter-card reveal">
+          <div class="counter-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+          </div>
+          <div class="counter-num" data-target="200">0<span class="counter-suffix">+</span></div>
+          <div class="counter-label">Machines in Fleet</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footprint-skew-bottom"></div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     ABOUT
+════════════════════════════════════════════ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <div class="about-img-main">
+          <img src="https://images.unsplash.com/photo-1581094488379-6a10bef0b0a3?w=800&q=75" alt="Vision Infra machinery operations" />
+        </div>
+        <div class="about-img-accent">
+          <img src="https://images.unsplash.com/photo-1527489377706-5bf97e608852?w=400&q=75" alt="Heavy machinery detail" />
+        </div>
+        <div class="about-blue-bar"></div>
+      </div>
+      <div class="about-text reveal">
+        <span class="section-tag">About Vision Infra</span>
+        <h2 class="section-title">Engineering <span class="blue">Excellence</span>, Delivered Worldwide</h2>
+        <p style="margin:1.2rem 0;font-size:.9rem;color:var(--silver);line-height:1.8;">
+          Vision Infra Equipment Solutions Limited has been a trusted partner for international contractors, governments, and infrastructure developers seeking world-class heavy machinery. We combine deep technical expertise with seamless export logistics to deliver on any jobsite, anywhere on earth — backed by full compliance and end-to-end support.
+        </p>
+        <div class="about-features">
+          <div class="feature-row">
+            <div class="feature-dot"></div>
+            <div>
+              <strong>Certified Pre-Export Inspection</strong>
+              <p>Every machine undergoes a rigorous 250-point inspection by certified engineers before shipping.</p>
+            </div>
+          </div>
+          <div class="feature-row">
+            <div class="feature-dot"></div>
+            <div>
+              <strong>Full Export Compliance</strong>
+              <p>We handle all documentation — CE marking, customs clearance, phytosanitary certificates, and Letters of Credit.</p>
+            </div>
+          </div>
+          <div class="feature-row">
+            <div class="feature-dot"></div>
+            <div>
+              <strong>On-Site Commissioning</strong>
+              <p>Our field technicians deploy to your site for mechanical commissioning and comprehensive operator training.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CONTACT
+════════════════════════════════════════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <span class="section-tag">Get In Touch</span>
+        <h2 class="section-title">Ready to Deploy <br /><span class="blue">Heavy Equipment</span> Globally?</h2>
+        <p>The Vision Infra international export team is available around the clock to assist with fleet selection, export documentation, freight forwarding, and on-site support.</p>
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.22 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.18v2.74z"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-label">International Hotline</div>
+            <div class="contact-item-value">+91 98765 43210 &nbsp;|&nbsp; +971 4 567 8900</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-label">Corporate Email</div>
+            <div class="contact-item-value">exports@visioninfraequipment.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-label">Global Logistics Offices</div>
+            <div class="contact-item-value">India · Dubai, UAE · Singapore</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-wrap reveal">
+        <div class="form-title">Submit an Export Inquiry</div>
+        <form onsubmit="handleContactSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-input" placeholder="Your full name" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Company Name</label>
+              <input type="text" class="form-input" placeholder="Your company" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Corporate Email</label>
+            <input type="email" class="form-input" placeholder="you@company.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <div class="phone-input-wrap">
+              <input type="text" class="form-input phone-code" placeholder="+91" />
+              <input type="tel" class="form-input" placeholder="98765 43210" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Rental Duration (Months)</label>
+              <input type="number" class="form-input" placeholder="6" min="1" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Target Country / Port</label>
+              <input type="text" class="form-input" placeholder="e.g. UAE / Jebel Ali" />
+            </div>
+          </div>
+          <button type="submit" class="btn-submit">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Send Inquiry
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="logo" style="margin-bottom:.2rem;">
+          <div class="logo-mark">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M10 2L18 6.5V13.5L10 18L2 13.5V6.5L10 2Z" fill="white" fill-opacity=".15"/><path d="M6 10h8M10 6v8" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="logo-text">VISION INFRA <span>EQUIPMENT SOLUTIONS LIMITED</span></div>
+        </a>
+        <p>World-class heavy machinery rental and international export for construction, mining, and infrastructure projects. Trusted by contractors across 50+ countries.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Twitter/X">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Equipment</h4>
+        <ul>
+          <li><a href="#fleet">Earthmoving</a></li>
+          <li><a href="#fleet">Lifting</a></li>
+          <li><a href="#fleet">Paving & Compaction</a></li>
+          <li><a href="#fleet">Full Fleet Catalogue</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Export Logistics</a></li>
+          <li><a href="#">On-Site Commissioning</a></li>
+          <li><a href="#">Operator Training</a></li>
+          <li><a href="#">Maintenance Support</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#">Certifications</a></li>
+          <li><a href="#">Case Studies</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Vision Infra Equipment Solutions Limited. All rights reserved.</div>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Export Compliance</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════
+     MODAL
+════════════════════════════════════════════ -->
+<div id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <!-- Left: Corporate Identity -->
+    <div class="modal-left">
+      <div class="modal-logo">
+        <div class="logo-mark" style="width:34px;height:34px;">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M10 2L18 6.5V13.5L10 18L2 13.5V6.5L10 2Z" fill="white" fill-opacity=".15"/><path d="M6 10h8M10 6v8" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <div class="modal-company-name">VISION INFRA<br/>EQUIPMENT SOLUTIONS</div>
+          <div class="modal-company-tag">Limited — Est. India</div>
+        </div>
+      </div>
+
+      <div class="modal-divider"></div>
+
+      <div class="modal-contact-block">
+        <h4>Global Logistics &amp; Export Office</h4>
+        <div class="modal-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div class="modal-contact-item-text">
+            <div class="label">Registered Office</div>
+            <div class="value">India (Head Office)</div>
+          </div>
+        </div>
+        <div class="modal-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div class="modal-contact-item-text">
+            <div class="label">Export Hubs</div>
+            <div class="value">Dubai, UAE &nbsp;·&nbsp; Singapore</div>
+          </div>
+        </div>
+        <div class="modal-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.22 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.18v2.74z"/></svg>
+          <div class="modal-contact-item-text">
+            <div class="label">International Lines</div>
+            <div class="value">+91 98765 43210</div>
+            <div class="value">+971 4 567 8900</div>
+          </div>
+        </div>
+        <div class="modal-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <div class="modal-contact-item-text">
+            <div class="label">Email</div>
+            <div class="value">exports@visioninfraequipment.com</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-divider"></div>
+
+      <div class="modal-contact-block">
+        <h4>Compliance &amp; Certifications</h4>
+        <div class="modal-badges">
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/><path d="M9 12l2 2 4-4"/></svg> ISO 9001</span>
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg> CE Certified</span>
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/><path d="M9 12l2 2 4-4"/></svg> Fully Insured</span>
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg> INCOTERMS 2020</span>
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 13h6M9 17h4"/></svg> LC Accepted</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Form -->
+    <div class="modal-right">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <div class="modal-inquiry-tag">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+        Inquiry For: <span id="modalMachineName">—</span>
+      </div>
+
+      <h2 class="modal-form-title" id="modalTitle">Request Export Quote</h2>
+      <p class="modal-form-sub">Fill in your details and our Vision Infra export team will respond within 2 business hours with a comprehensive quotation and logistics proposal.</p>
+
+      <form onsubmit="handleModalSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name *</label>
+            <input type="text" class="form-input" placeholder="Your full name" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Company Name *</label>
+            <input type="text" class="form-input" placeholder="Your company" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Corporate Email *</label>
+          <input type="email" class="form-input" placeholder="you@company.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number *</label>
+          <div class="phone-input-wrap">
+            <input type="text" class="form-input phone-code" placeholder="+91" />
+            <input type="tel" class="form-input" placeholder="98765 43210" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Rental Duration (Months)</label>
+            <input type="number" class="form-input" placeholder="e.g. 6" min="1" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Target Export Country / Port</label>
+            <input type="text" class="form-input" placeholder="e.g. UAE / Jebel Ali" />
+          </div>
+        </div>
+        <button type="submit" class="btn-submit">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Submit Export Inquiry
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════ -->
+<script>
+/* ── NAV SCROLL ─────────────────────────── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+/* ── TRUST BAR MARQUEE ───────────────────── */
+const trustItems = [
+  'ISO 9001 Certified',
+  'CE Marked Equipment',
+  'Fully Insured Shipping',
+  '50+ Countries Served',
+  'INCOTERMS 2020 Compliant',
+  'LC & Wire Transfer Accepted',
+  '24/7 Global Support',
+  '100% Pre-Export Inspection',
+  'India · Dubai · Singapore Hubs',
+  'DDP & CIF Freight Available',
+  'Vision Infra Equipment Solutions Limited',
+];
+const track = document.getElementById('trustTrack');
+const allItems = [...trustItems, ...trustItems];
+allItems.forEach(text => {
+  const el = document.createElement('div');
+  el.className = 'trust-item';
+  el.innerHTML = `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    ${text}
+  `;
+  track.appendChild(el);
+});
+
+/* ── FILTER TABS ─────────────────────────── */
+const filterBtns = document.querySelectorAll('.filter-btn');
+const cards = document.querySelectorAll('.machine-card');
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    cards.forEach((card, i) => {
+      const show = filter === 'all' || card.dataset.category === filter;
+      if (show) {
+        card.style.display = '';
+        card.style.animationDelay = `${i * 0.06}s`;
+        void card.offsetWidth;
+        card.style.animation = 'none';
+        requestAnimationFrame(() => { card.style.animation = ''; });
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+});
+
+/* ── MODAL ───────────────────────────────── */
+const overlay = document.getElementById('modal-overlay');
+const machineNameEl = document.getElementById('modalMachineName');
+
+function openModal(machineName) {
+  machineNameEl.textContent = machineName;
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
+
+/* ── FORM SUBMISSIONS ────────────────────── */
+function handleModalSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.btn-submit');
+  btn.textContent = '✓ Inquiry Sent! We\'ll respond within 2 hours.';
+  btn.style.background = '#1a7f3c';
+  btn.disabled = true;
+  setTimeout(closeModal, 2800);
+}
+
+function handleContactSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.btn-submit');
+  btn.textContent = '✓ Message Sent!';
+  btn.style.background = '#1a7f3c';
+  btn.disabled = true;
+}
+
+/* ── COUNTER ANIMATION ───────────────────── */
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target, 10);
+  const suffix = el.querySelector('.counter-suffix').outerHTML;
+  const duration = 1800;
+  const startTime = performance.now();
+  function tick(now) {
+    const progress = Math.min((now - startTime) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.innerHTML = Math.round(eased * target) + suffix;
+    if (progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ── INTERSECTION OBSERVERS ──────────────── */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); }
+  });
+}, { threshold: 0.15 });
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { animateCounter(entry.target); counterObserver.unobserve(entry.target); }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+document.querySelectorAll('.counter-num').forEach(el => counterObserver.observe(el));
+
+cards.forEach((card, i) => {
+  card.style.animationDelay = `${i * 0.07}s`;
+  const cardObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.style.animation = 'fadeUp .6s var(--ease-out) both'; cardObserver.unobserve(entry.target); }
+    });
+  }, { threshold: 0.1 });
+  cardObserver.observe(card);
+});
+</script>
+</body>
+</html>
